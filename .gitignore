@@ -1,0 +1,8 @@
+node_modules/
+dist/
+sea-prep.blob
+desktop/sea-entry.cjs
+_apk-thxy/
+*.apk
+arm64-v8a/
+EcosWidget/

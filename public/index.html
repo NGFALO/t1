@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>T1 Engraver</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#101114">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 22 L16 8 L24 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="18" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-create" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 16l2.2-5.2L16 8l-2.8 5.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M4 7.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.2a2 2 0 0 0-2-2H12L9.8 5H6a2 2 0 0 0-2 2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 4l6.2 15.2 2.1-5.7 5.7-2.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14.2 5.2 18.8 9.8 9 19.6 4.4 15 14.2 5.2zM13 6.4l4.6 4.6M4.2 19.8l3.2-.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="18" r="1.6" fill="currentColor"/><circle cx="18" cy="6" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M12 6v12M9 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/><path d="M7 16.5 10.2 13l2.3 2.2 2-1.7L18 16.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><rect x="3.2" y="7.2" width="11.2" height="9.2" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.2" cy="10.1" r="0.9" fill="currentColor"/><path d="M5 14.6 7.3 12.4l1.5 1.3 1.2-1 2.1 1.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M17.2 4.2v7.2M14.4 8.8 17.2 11.6 20 8.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.6 8.4V17.2a1.8 1.8 0 0 0 1.8 1.8h13.2a1.8 1.8 0 0 0 1.8-1.8V9.6a1.8 1.8 0 0 0-1.8-1.8h-6.1L10.4 5.6H5.4a1.8 1.8 0 0 0-1.8 1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7.2 4.2 12 9 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 12H14a5 5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 8h14M9 8V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8V8M7.5 8l.7 11h7.6l.7-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H6M11.5 6.5 6 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home-axes" viewBox="0 0 24 24"><path d="M5 19V9M5 19h10M5 19l4-4M15 5h4v4M19 5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-origin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 12h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7" fill="currentColor"/><path d="M12 10.2c-2.8-3.4-1.2-6.2 1.2-6.2 1.6 3.2-.2 5.2-1.2 6.2zM13.8 12c3.4-2.8 6.2-1.2 6.2 1.2-3.2 1.6-5.2-.2-6.2-1.2zM12 13.8c2.8 3.4 1.2 6.2-1.2 6.2-1.6-3.2.2-5.2 1.2-6.2zM10.2 12C6.8 14.8 4 13.2 4 10.8c3.2-1.6 5.2.2 6.2 1.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M7 4H5a1 1 0 0 0-1 1v2M17 4h2a1 1 0 0 1 1 1v2M7 20H5a1 1 0 0 1-1-1v-2M17 20h2a1 1 0 0 0 1-1v-2M8 12h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-laser" viewBox="0 0 24 24"><path d="M12 3v4M8.5 4.8 10 7.2M15.5 4.8 14 7.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 10h8l-1.2 2.2H9.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 12.2V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 10.2a10 10 0 0 1 14 0M7.8 13a6.2 6.2 0 0 1 8.4 0M10.5 15.7a2.8 2.8 0 0 1 3 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="18.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3.5v11M8.5 7 12 3.5 15.5 7M7 21.5h10V14H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="M7 7.2 17 16.2 12 20.5V3.5l5 4.3L7 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6 5.8 18.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-up-level" viewBox="0 0 24 24"><path d="M6 14V7h7M6 7l12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-4.9M19 5v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 8V17a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V9.2a2 2 0 0 0-2-2H12L9.6 5H5.5a2 2 0 0 0-2 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.2L19 9.2V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 3.8V9h5.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 8h14M9 8V6h6v2M8 8l.6 11h6.8L16 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wood" viewBox="0 0 24 24"><path d="M12 21v-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14c-4 0-6-2.2-6-5S9.2 4 12 7.2C14.8 4 18 5.2 18 9s-2 5-6 5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plastic" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="3.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="11" width="12" height="3.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="16" width="8" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-metal" viewBox="0 0 24 24"><path d="M7 8 9.5 4.5h5L17 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="3.5" y="8" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 13.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M7 3.5h6.5L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 3.8V9H19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-leather" viewBox="0 0 24 24"><path d="M6.5 10.5c0-3 2.4-5 5.5-5s5.5 2 5.5 5-1.8 7.5-5.5 7.5-5.5-4.5-5.5-7.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 11c.7 1 1.8 1.5 3 1.5s2.3-.5 3-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 7V4.5M12 7V4.5M14.5 7V4.5M9.5 19.5V17M12 19.5V17M14.5 19.5V17M7 9.5H4.5M7 12H4.5M7 14.5H4.5M19.5 9.5H17M19.5 12H17M19.5 14.5H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="17" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-plank" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 10.5c2 .7 3.2 0 5 .4s3 .3 5-.3M7 14c2-.6 3.2.4 5 0s3-.3 5 .4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M12 3.5 20 8 12 12.5 4 8zM4 12l8 4.5L20 12M4 16l8 4.5L20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-abs" viewBox="0 0 24 24"><rect x="3.5" y="8" width="7" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="8" width="7" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8.5" y="15" width="7" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-acrylic" viewBox="0 0 24 24"><rect x="6" y="3.5" width="11" height="16" rx="1.5" transform="rotate(-8 12 12)" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5 12.2 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 6h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.8" r="0.9" fill="currentColor"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 10.5h5M13 13.5h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7.5 12 13l8-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="16" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-pcb" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="10" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="16" r="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 9.3v4.2h6.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="top">
+    <p class="app-title">T1 Engraver</p>
+    <div class="top-status">
+      <button id="disconnect" type="button" class="quiet" hidden>Disconnect</button>
+      <div id="pill" class="pill">Not connected</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" data-view="home" class="active">
+      <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" data-view="calibrate">
+      <svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg>
+      <span>Calibrate</span>
+    </button>
+    <button type="button" data-view="create">
+      <svg class="icon" aria-hidden="true"><use href="#i-create"/></svg>
+      <span>Create</span>
+    </button>
+    <button type="button" data-view="files">
+      <svg class="icon" aria-hidden="true"><use href="#i-files"/></svg>
+      <span>Files</span>
+    </button>
+    <button type="button" data-view="settings">
+      <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div id="live" class="live" role="status" aria-live="polite">
+    <span id="live-state" class="live-state">Offline</span>
+    <span id="live-pos" class="live-pos"></span>
+    <span id="live-note" class="note">Plug in the cable.</span>
+  </div>
+
+  <main>
+    <section id="view-home" class="view">
+      <div class="connect-wrap">
+        <h1>Connect your T1</h1>
+        <p class="lead">On a computer, open this page in Chrome. Plug in the USB cable and tap Connect.</p>
+        <select id="home-machine" class="machine-pick" aria-label="Device">
+          <option value="t1pro">T1 Pro</option>
+          <option value="t1">T1</option>
+        </select>
+        <p id="connect-status" class="status">Plug in the cable, then tap Connect.</p>
+        <p id="identity-warn" class="warn" hidden></p>
+        <div class="tip">
+          <b>USB cable</b>
+          <p>Plug the engraver into this computer, then pick it.</p>
+          <button id="use-usb" class="primary hero" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg>
+            Connect with USB
+          </button>
+        </div>
+        <div class="tip">
+          <b>Phone</b>
+          <p>A phone browser can't run this engraver. Use a computer and the cable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-create" class="view" hidden>
+      <footer class="flow-nav">
+        <button type="button" id="flow-back" hidden>Back</button>
+        <button type="button" id="flow-next" class="primary next">Next</button>
+      </footer>
+      <div class="flow" data-flow="create">
+      <div class="studio" id="studio">
+        <aside class="tools" aria-label="Draw tools">
+          <button type="button" data-tool="select" class="active" aria-label="Select">
+            <svg class="icon" aria-hidden="true"><use href="#i-select"/></svg>
+            <span>Select</span>
+          </button>
+          <button type="button" data-tool="pen" aria-label="Pen">
+            <svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>
+            <span>Pen</span>
+          </button>
+          <button type="button" id="shape-tool" aria-label="Shapes">
+            <svg class="icon" aria-hidden="true"><use href="#i-rect"/></svg>
+            <span>Shape</span>
+          </button>
+          <div id="shape-menu" class="menu" hidden>
+            <button type="button" data-tool="line">Line</button>
+            <button type="button" data-tool="rect">Box</button>
+            <button type="button" data-tool="ellipse">Circle</button>
+          </div>
+          <button type="button" data-tool="text" aria-label="Text">
+            <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>
+            <span>Text</span>
+          </button>
+          <button type="button" id="import-image" aria-label="Import a picture">
+            <svg class="icon" aria-hidden="true"><use href="#i-import"/></svg>
+            <span>Import</span>
+          </button>
+          <button type="button" id="library" aria-label="Artwork">
+            <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+            <span>Art</span>
+          </button>
+          <input id="file" type="file" accept="image/*" hidden>
+          <span class="tool-gap"></span>
+          <button type="button" id="undo" class="quiet" aria-label="Undo">
+            <svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>
+            <span>Undo</span>
+          </button>
+          <button type="button" id="clear" class="quiet" aria-label="Clear bed">
+            <svg class="icon" aria-hidden="true"><use href="#i-clear"/></svg>
+            <span>Clear</span>
+          </button>
+        </aside>
+        <div class="stage-slot" id="stage-slot">
+          <div class="stage" id="stage">
+            <canvas id="canvas" width="760" height="760"></canvas>
+          </div>
+        </div>
+        <aside class="inspector">
+          <p id="sel-empty" class="empty-select">Sizes are in millimetres. 0 is the bottom left.</p>
+          <div id="sel-fields" hidden>
+            <div class="metrics">
+              <label>Left <input id="sel-x" type="number" step="0.1" inputmode="decimal"></label>
+              <label>Bottom <input id="sel-y" type="number" step="0.1" inputmode="decimal"></label>
+              <label>Wide <input id="sel-w" type="number" step="0.1" min="0.4" inputmode="decimal"></label>
+              <label>Tall <input id="sel-h" type="number" step="0.1" min="0.4" inputmode="decimal"></label>
+            </div>
+          </div>
+          <div id="pen-size" hidden>
+            <label class="slider">Pen <b id="pen-read">0.6</b>
+              <input id="pen-width" type="range" min="0.2" max="3" step="0.1" value="0.6">
+            </label>
+          </div>
+          <label id="text-field" class="stack" hidden>Text <input id="sel-text" type="text"></label>
+          <div id="text-style" class="text-style" hidden>
+            <select id="font" aria-label="Font">
+              <option>Palatino</option>
+              <option>Georgia</option>
+              <option>Segoe UI</option>
+              <option>Impact</option>
+              <option>Courier</option>
+            </select>
+            <button type="button" id="bold" aria-pressed="false">B</button>
+            <button type="button" id="italic" aria-pressed="false">I</button>
+          </div>
+          <button type="button" id="fit-bounds" hidden>Fit in bounds</button>
+        </aside>
+      </div>
+      </div>
+
+      <div class="flow sheet" data-flow="style" hidden>
+        <h1>Style</h1>
+        <div class="stage-host" id="style-host"></div>
+        <div class="sliders">
+          <label class="slider">Brightness <b id="brightness-read">0</b>
+            <input id="brightness" type="range" min="-100" max="100" step="1" value="0">
+          </label>
+          <label class="slider">Contrast <b id="contrast-read">0</b>
+            <input id="contrast" type="range" min="-100" max="100" step="1" value="0">
+          </label>
+          <label class="slider">Darkness that burns <b id="threshold-read">160</b>
+            <input id="threshold" type="range" min="1" max="254" step="1" value="160">
+          </label>
+        </div>
+      </div>
+
+      <div class="flow sheet" data-flow="preview" hidden>
+        <h1>Preview boundaries</h1>
+        <p id="preview-copy" class="lead">This traces the edge of your picture with a dim light, so you can see where it will burn.</p>
+        <div class="stage-host" id="preview-host"></div>
+        <div class="sliders">
+          <label class="slider">Preview light <b id="frame-read">8</b>
+            <input id="frame-power" type="range" min="0" max="50" step="1" value="8" aria-describedby="frame-hint">
+          </label>
+          <p id="frame-hint" class="hint">How bright the outline is while it traces.</p>
+          <button type="button" id="frame" class="primary hero">
+            <svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>
+            Preview boundaries
+          </button>
+          <button type="button" id="stop-preview" class="stop-inline" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="flow card-flow" data-flow="power" hidden>
+        <div class="card materials-card">
+          <h1>Material</h1>
+          <div class="mat-tabs" id="mat-tabs"></div>
+          <div class="mat-sub">
+            <p class="mat-kicker" id="mat-kicker">Wood</p>
+            <div class="mat-slot">
+            <div class="mat-grid" id="mat-grid"></div>
+            <div id="manual-sliders" hidden>
+              <label class="slider">Speed
+                <input id="speed" type="range" min="50" max="4000" step="50" value="500">
+              </label>
+              <label class="slider">Power
+                <input id="power" type="range" min="0" max="1000" step="10" value="800">
+              </label>
+              <label class="slider">Passes
+                <input id="passes" type="range" min="1" max="8" step="1" value="1">
+              </label>
+            </div>
+          </div>
+          </div>
+          <div class="job-numbers">
+            <div><span>Speed</span><b id="speed-read">500</b></div>
+            <div><span>Power</span><b id="power-read">800</b></div>
+            <div><span>Passes</span><b id="passes-read">1</b></div>
+          </div>
+          <label class="toggle">
+            <input id="cool" type="checkbox">
+            <span>Run the fan while it engraves</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="flow card-flow" data-flow="engrave" hidden>
+        <div class="engrave-setup">
+          <canvas id="job-preview" width="220" height="220" aria-label="Bed preview"></canvas>
+          <div class="card">
+          <h1>Engrave</h1>
+          <dl class="facts" id="engrave-facts">
+            <div><dt>Size</dt><dd id="job-size">Nothing here yet</dd></div>
+            <div><dt>Speed</dt><dd id="job-speed">800 mm/min</dd></div>
+            <div><dt>Power</dt><dd id="job-power"></dd></div>
+            <div><dt>Passes</dt><dd id="job-passes">1</dd></div>
+            <div><dt>Time</dt><dd id="job-time">—</dd></div>
+          </dl>
+          <button type="button" id="engrave" class="primary hero">
+            <svg class="icon" aria-hidden="true"><use href="#i-laser"/></svg>
+            Engrave
+          </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-calibrate" class="view" hidden>
+      <div class="cal-page">
+        <div class="cal-stage">
+          <canvas id="follow" width="640" height="640"></canvas>
+          <p class="cal-note">Move the laser over your material. Tap the bed to place it. It snaps to each millimetre, and it stops at the edge.</p>
+          <div class="cal-hud">
+            <p id="cal-pos">X 0.0   Y 0.0</p>
+            <button type="button" id="motion-stop" disabled>Stop</button>
+          </div>
+        </div>
+        <aside class="cal-side">
+          <section class="cal-block">
+            <p id="cal-home-hint" class="cal-hint">Tap Home first. The head goes back to 0, 0.</p>
+            <div class="cal-moves">
+              <button type="button" id="home-axes" class="primary">
+                <svg class="icon" aria-hidden="true"><use href="#i-home-axes"/></svg>
+                Home
+              </button>
+              <button type="button" id="go-center">
+                <svg class="icon" aria-hidden="true"><use href="#i-origin"/></svg>
+                Center
+              </button>
+            </div>
+            <div class="pad" role="group" aria-label="Move the head">
+              <button type="button" data-jog="y+" aria-label="Move up">
+                <svg class="icon xl" aria-hidden="true"><use href="#i-up"/></svg>
+              </button>
+              <button type="button" data-jog="x-" aria-label="Move left">
+                <svg class="icon xl" aria-hidden="true"><use href="#i-left"/></svg>
+              </button>
+              <div class="pad-read" id="pad-read">10 mm</div>
+              <button type="button" data-jog="x+" aria-label="Move right">
+                <svg class="icon xl" aria-hidden="true"><use href="#i-right"/></svg>
+              </button>
+              <button type="button" data-jog="y-" aria-label="Move down">
+                <svg class="icon xl" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+            </div>
+            <div class="segments" role="group" aria-label="Step size">
+              <button type="button" data-distance="1">1</button>
+              <button type="button" data-distance="10" class="active">10</button>
+              <button type="button" data-distance="50">50</button>
+            </div>
+            <div class="segments" role="group" aria-label="Jog speed">
+              <button type="button" data-feed="800">Slow</button>
+              <button type="button" data-feed="1800" class="active">Medium</button>
+              <button type="button" data-feed="3000">Fast</button>
+            </div>
+            <button type="button" id="aim" class="tile" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg>
+              <span><b>Light</b><small id="aim-state">Off</small></span>
+            </button>
+            <p id="control-note" class="status"></p>
+          </section>
+
+          <section class="cal-block">
+            <div class="cal-head">
+              <p id="cal-check" class="cal-check" hidden><span>✓</span> Calibrated</p>
+            </div>
+            <div class="corner-board">
+              <div class="corner-square" aria-hidden="true"></div>
+              <div class="corner-spot tl" data-corner="3">
+                <span class="corner-name"><span class="tick" aria-hidden="true">✓</span> Top left</span>
+                <div class="corner-fields">
+                  <input id="corner-x-3" data-axis="x" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Top left, from the left">
+                  <input id="corner-y-3" data-axis="y" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Top left, from the bottom">
+                  <button type="button" data-capture="3" aria-label="Save the laser position as top left" disabled>
+                    <svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="corner-spot tr" data-corner="2">
+                <span class="corner-name"><span class="tick" aria-hidden="true">✓</span> Top right</span>
+                <div class="corner-fields">
+                  <input id="corner-x-2" data-axis="x" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Top right, from the left">
+                  <input id="corner-y-2" data-axis="y" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Top right, from the bottom">
+                  <button type="button" data-capture="2" aria-label="Save the laser position as top right" disabled>
+                    <svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="corner-spot bl" data-corner="0">
+                <div class="corner-fields">
+                  <input id="corner-x-0" data-axis="x" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Bottom left, from the left">
+                  <input id="corner-y-0" data-axis="y" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Bottom left, from the bottom">
+                  <button type="button" data-capture="0" aria-label="Save the laser position as bottom left" disabled>
+                    <svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg>
+                  </button>
+                </div>
+                <span class="corner-name"><span class="tick" aria-hidden="true">✓</span> Bottom left</span>
+              </div>
+              <div class="corner-spot br" data-corner="1">
+                <div class="corner-fields">
+                  <input id="corner-x-1" data-axis="x" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Bottom right, from the left">
+                  <input id="corner-y-1" data-axis="y" type="number" inputmode="decimal" step="0.1" min="0" max="55" aria-label="Bottom right, from the bottom">
+                  <button type="button" data-capture="1" aria-label="Save the laser position as bottom right" disabled>
+                    <svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg>
+                  </button>
+                </div>
+                <span class="corner-name"><span class="tick" aria-hidden="true">✓</span> Bottom right</span>
+              </div>
+            </div>
+            <div class="corner-tools">
+              <div class="squares" role="group" aria-label="Squares from home">
+                <button type="button" data-square="5">5</button>
+                <button type="button" data-square="10">10</button>
+                <button type="button" data-square="25">25</button>
+                <button type="button" data-square="55">55</button>
+              </div>
+              <button type="button" id="cal-undo" class="quiet" disabled title="Nothing to undo">Undo</button>
+              <button type="button" id="cal-clear" class="quiet" title="Clear all four corners">Clear</button>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <div class="connect-wrap">
+        <h1>Settings</h1>
+        <p class="lead">Device</p>
+        <select id="set-machine" class="machine-pick machine-pick-field" aria-label="Device">
+          <option value="t1pro">T1 Pro · 1.6 W</option>
+          <option value="t1">T1 · 0.5 W</option>
+        </select>
+        <div class="tip">
+          <b>Bed</b>
+          <p>The bed is 55 × 55 mm.</p>
+        </div>
+        <div class="tip">
+          <b>Your usual settings</b>
+          <label class="slider">Speed <b id="set-speed-read">500</b>
+            <input id="set-speed" type="range" min="50" max="4000" step="50" value="500">
+          </label>
+          <label class="slider">Power <b id="set-power-read">800</b>
+            <input id="set-power" type="range" min="0" max="1000" step="10" value="800">
+          </label>
+          <label class="slider">Passes <b id="set-passes-read">1</b>
+            <input id="set-passes" type="range" min="1" max="8" step="1" value="1">
+          </label>
+          <label class="slider">Preview light <b id="set-frame-read">8</b>
+            <input id="set-frame" type="range" min="0" max="50" step="1" value="8">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-files" class="view" hidden>
+      <div class="files">
+        <div class="files-bar">
+          <button type="button" id="file-up" class="quiet" aria-label="Up one folder">
+            <svg class="icon" aria-hidden="true"><use href="#i-up-level"/></svg>
+          </button>
+          <strong id="file-path">/</strong>
+          <button type="button" id="file-refresh" aria-label="Refresh">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            Refresh
+          </button>
+        </div>
+        <p id="file-status" class="status">Connect, then refresh to see the files.</p>
+        <ul id="file-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="library-panel" class="library" hidden>
+    <div class="library-card">
+      <div class="library-bar">
+        <strong>Pick a picture</strong>
+        <button type="button" id="library-close" class="quiet" aria-label="Close">Close</button>
+      </div>
+      <div id="library-grid" class="library-grid"></div>
+    </div>
+  </div>
+
+  <div id="engrave-screen" class="engrave-screen" hidden>
+    <div class="engrave-card">
+      <div class="engrave-bed-wrap">
+        <canvas id="engrave-bed" width="640" height="640"></canvas>
+      </div>
+      <div class="engrave-side">
+        <p id="engrave-kicker" class="engrave-kicker">Engraving</p>
+        <p id="engrave-percent" class="engrave-percent">0%</p>
+        <div class="meter meter-live" aria-hidden="true"><span id="job-bar"></span></div>
+        <p id="engrave-detail" class="engrave-detail">It's engraving.</p>
+        <button type="button" id="stop" class="stop-wide">Stop</button>
+        <button type="button" id="engrave-close" class="quiet hero" hidden>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <form class="dialog">
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+      <div class="dialog-actions">
+        <button type="button" id="modal-cancel" class="quiet">Cancel</button>
+        <button type="submit" id="modal-ok" class="primary">Continue</button>
+      </div>
+    </form>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

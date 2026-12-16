@@ -1,0 +1,12 @@
+{
+  "name": "thmg-laser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open-source browser controller for the THMG / Hanboost T1 laser engraver.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/raster.test.mjs"
+  }
+}

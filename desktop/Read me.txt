@@ -1,0 +1,11 @@
+Open T1 Engraver.
+
+Join the Wi-Fi handboost_XXX.
+Password: 12345678.
+
+The app opens in your browser. Tap Look.
+
+This computer has to be the only device on the engraver's Wi-Fi.
+Leave the T1 Engraver window open while you work. Close it when you are done.
+
+Windows may ask the first time. This file is the app.
