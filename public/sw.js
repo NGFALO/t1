@@ -1,4 +1,4 @@
-const CACHE = "t1-engraver-8";
+const CACHE = "t1-engraver-9";
 const CORE = [
   "./",
   "./index.html",
