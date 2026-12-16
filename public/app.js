@@ -1783,22 +1783,16 @@ function paintJob() {
   syncReads();
   const box = contentBounds(state.objects);
   const speed = Number(els.speed.value);
-  const minutes = jobMinutes() * (Number(els.passes.value) || 1);
   if (state.step === "preview") els.preview_copy.textContent = shapeWords(frameTargets());
   els.job_size.textContent = box ? `${formatMm(box.w)} × ${formatMm(box.h)} mm` : "Nothing here yet";
   els.job_speed.textContent = String(speed);
   els.job_power.textContent = String(Number(els.power.value));
   els.job_passes.textContent = String(Number(els.passes.value) || 1);
-  els.job_time.textContent = box ? `About ${formatDuration(minutes)}` : "—";
   if (state.step === "engrave") drawJobPreview();
   if (!state.engraving) return;
   const percent = progressPercent();
   els.job_bar.style.width = `${percent}%`;
   els.engrave_percent.textContent = `${percent}%`;
-  const shown = state.burnShown || 0;
-  const elapsed = (Date.now() - state.jobStarted) / 60000;
-  const left = shown >= 2 ? elapsed * (100 - shown) / shown : minutes * (1 - shown / 100);
-  els.engrave_detail.textContent = left >= 1 / 60 ? `${formatDuration(left)} left` : "Almost done";
   drawEngraveBed();
 }
 
@@ -2148,7 +2142,11 @@ function importImage(file) {
 }
 
 document.querySelectorAll("[data-view]").forEach((button) => {
-  button.addEventListener("click", () => showView(button.dataset.view));
+  button.addEventListener("click", () => {
+    const name = button.dataset.view;
+    showView(name);
+    if (name === "create" && button.closest(".tabs")) showStep("create");
+  });
 });
 document.querySelectorAll("[data-tool]").forEach((button) => {
   button.addEventListener("click", () => selectTool(button.dataset.tool));
@@ -2621,15 +2619,10 @@ function engravePointer() {
 function drawJobPreview() {
   const board = els.job_preview;
   if (!board) return;
-  const narrow = window.innerWidth < 720;
-  const box = board.parentElement.getBoundingClientRect();
-  const room = board.closest(".flow")?.clientHeight || window.innerHeight;
-  const size = narrow
-    ? Math.floor(Math.min(box.width - 16, Math.max(220, room - 370)))
-    : 220;
+  const box = board.getBoundingClientRect();
+  const size = Math.floor(Math.min(box.width, box.height));
+  if (size < 120) return;
   const ratio = window.devicePixelRatio || 1;
-  board.style.width = `${size}px`;
-  board.style.height = `${size}px`;
   const pixels = Math.round(size * ratio);
   if (board.width !== pixels) {
     board.width = pixels;

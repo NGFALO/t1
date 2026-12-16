@@ -310,16 +310,19 @@ button.stop-giant {
 .card-flow .materials-card { width: min(640px, 100%); }
 .hint { margin: -8px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
 .engrave-setup {
-  width: min(760px, 100%);
+  width: min(920px, 100%);
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 1fr) minmax(240px, 340px);
   gap: 20px;
-  align-items: start;
+  align-items: center;
 }
 #job-preview {
-  width: 220px;
-  height: 220px;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 1;
   justify-self: center;
+  background: var(--bed);
 }
 .slider {
   flex-direction: row;
@@ -381,11 +384,11 @@ input[type="range"]::-moz-range-thumb {
   background: rgba(16, 17, 20, 0.72);
 }
 .engrave-card {
-  width: min(760px, 100%);
+  width: min(920px, 100%);
   max-height: 100%;
   overflow: auto;
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(200px, 1fr);
+  grid-template-columns: minmax(280px, 1.4fr) minmax(160px, 0.7fr);
   gap: 16px;
   align-items: center;
   padding: 16px;
@@ -399,10 +402,10 @@ input[type="range"]::-moz-range-thumb {
   place-items: center;
 }
 #engrave-bed {
-  width: min(100%, 320px);
+  width: min(100%, 520px);
   height: auto;
   aspect-ratio: 1;
-  max-height: 70dvh;
+  max-height: min(70dvh, 520px);
   background: var(--bed);
   border-radius: 0;
   pointer-events: none;
@@ -1065,7 +1068,7 @@ canvas {
   .flow-nav .next { min-height: 44px; }
   .mat-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .engrave-setup { grid-template-columns: 1fr; justify-items: center; }
-  #job-preview { width: min(100%, 78vw); height: auto; aspect-ratio: 1; }
+  #job-preview { width: min(100%, 92vw); max-width: none; }
   .tools {
     flex-direction: row;
     flex-wrap: nowrap;
@@ -1113,7 +1116,7 @@ canvas {
   .cal-note { position: static; max-width: none; width: 100%; }
   .engrave-card { grid-template-columns: 1fr; justify-items: center; }
   .engrave-side { width: 100%; }
-  #engrave-bed { width: min(100%, 240px); }
+  #engrave-bed { width: min(100%, 92vw); max-height: none; }
   .engrave-percent { font-size: 2rem; }
   .pad button, .pad-read { min-height: 64px; }
   #view-control { overflow: auto; display: block; }
